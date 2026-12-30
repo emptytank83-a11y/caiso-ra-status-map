@@ -1,6 +1,7 @@
 """CAISO queue report (+ 2024/2025 TPD results) -> ra_map.html: projects with Full/Partial deliverability, coloured by source.
 Pins only at matched real coordinates (locate.py); the rest go to ra_unmapped.csv."""
 import csv, datetime, json, re
+import nqc
 import xl
 from locate import locate
 
@@ -103,18 +104,27 @@ for sheet, rows in xl.sheets("publicqueuereport.xlsx"):
 assert len(out) + len(unplaced) > 300 and all(32 < p["lat"] < 43 for p in out), "queue report layout changed"
 with open("ra_unmapped.csv", "w", newline="", encoding="utf-8") as fh:
     csv.writer(fh).writerows([["name", "queue", "mw", "county", "poi", "last_5_years", "why_not_mapped"]] + unplaced)
-open("ra_map.html", "w", encoding="utf-8").write("""<!doctype html><meta charset="utf-8"><title>CAISO projects listed with deliverability status</title><meta name="viewport" content="width=device-width,initial-scale=1">
+Q = nqc.load()
+NQ = [d for d in Q if "lat" in d]
+with open("nqc_unmapped.csv", "w", newline="", encoding="utf-8") as fh:
+    csv.writer(fh).writerows([["resource_id", "name", "local_area", "status", "years"]] + [[d["id"], d["name"], d["area"], d["status"], " ".join(map(str, d["years"]))] for d in Q if "lat" not in d])
+open("ra_map.html", "w", encoding="utf-8").write("""<!doctype html><meta charset="utf-8"><title>CAISO RA qualified plants and deliverability status</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>html,body{margin:0;height:100%;font:13px system-ui}#map{height:100%}
 #panel{max-height:85vh;overflow:auto;position:absolute;z-index:1000;top:10px;right:10px;background:#fff;color:#111;padding:10px 12px;border-radius:8px;box-shadow:0 1px 8px #0004;width:260px}
 label{display:block;margin:3px 0}i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}select,input[type=search]{width:100%;margin:4px 0;box-sizing:border-box}</style>
-<div id="map"></div><div id="panel"><b>CAISO projects listed with Full or Partial deliverability</b><p><small><b>Not all of these earn RA today.</b> Only operating projects can. For projects still in the queue the status depends on being built and on any required grid upgrades. Unofficial, check CAISO before relying on it.</small></p><select id="cert_"><option value="">Any stage</option><option>Operating</option><option>Allocated, not yet operating</option><option>Unconfirmed: no allocation recorded</option></select>
+<div id="map"></div><div id="panel"><b>CAISO RA map</b><select id="view"><option value="nqc">RA qualified plants (CAISO NQC list)</option><option value="q">Deliverability: Full or Partial (queue report)</option></select>
+<p id="totals"></p>
+<div id="nqcbox"><select id="yr"><option value="">Any year 2022 to 2026</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option></select>
+<small><p>RA qualified = on CAISO's Net Qualifying Capacity list with a value above zero and not Energy Only. It does not show who has an RA contract. Demand response is left out.</p></small></div>
+<div id="qbox"><select id="st"><option value="">Full and Partial</option><option>Full Capacity</option><option>Partial Capacity</option></select><p><small><b>Not all of these earn RA today.</b> Only operating projects can. For projects still in the queue the status depends on being built and on any required grid upgrades. Unofficial, check CAISO before relying on it.</small></p><select id="cert_"><option value="">Any stage</option><option>Operating</option><option>Allocated, not yet operating</option><option>Unconfirmed: no allocation recorded</option></select>
 <select id="period"><option value="recent">Last 5 years (approximate)</option><option value="all">All current holders</option>
 <option value="online">Came online 2022 or later</option><option value="tpd">Won capacity in 2024 or 2025</option></select>
-<input type="search" id="box" placeholder="Search name, county, substation">
-<div id="legend"></div><p id="count"></p><small>White edge = EIA plant location. Black dashed edge = connection substation, not the project site. Projects without a match are not shown (see ra_unmapped.csv). Circle size = MW. CAISO does not publish the date status was granted. Source: CAISO public queue report, 30 Dec 2026.</small></div>
+</div><input type="search" id="box" placeholder="Search name, county, substation">
+<div id="legend"></div><p id="count"></p><small>White edge = EIA plant location. Black dashed edge = connection substation, not the project site. Projects without a match are not shown (see ra_unmapped.csv). Circle size = MW. RA view pins are EIA plant locations matched by name; unmatched ones are counted and listed in nqc_unmapped.csv. Queue view does not have the date status was granted. Sources: CAISO NQC lists 2022-2026 and public queue report, EIA 860M.</small></div>
 <script>
 const P=__DATA__;
+const N=__NQC__, NT=__TOTAL__;
 const COL={"Solar":"#eda100","Solar + storage":"#eb6834","Storage":"#4a3aa7","Wind":"#2a78d6","Wind + storage":"#1baf7a","Gas":"#e34948","Other (geothermal, hydro, etc.)":"#777"};
 const map=L.map('map').setView([36.2,-118.5],6), layer=L.layerGroup().addTo(map);
 const tile=(u,a)=>L.tileLayer(u,{attribution:a,maxZoom:18});
@@ -122,18 +132,32 @@ const sat=L.layerGroup([tile('https://server.arcgisonline.com/ArcGIS/rest/servic
 L.control.layers({Satellite:sat,Street:tile('https://tile.openstreetmap.org/{z}/{x}/{y}.png','&copy; OpenStreetMap')},null,{position:'bottomleft',collapsed:false}).addTo(map);
 const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 legend.innerHTML=Object.entries(COL).map(([k,c])=>`<label><input type="checkbox" checked value="${k}"><i style="background:${c}"></i>${k}</label>`).join('');
+function pins(S,size,popup){
+  const G={};
+  S.forEach(p=>(G[p.lat+','+p.lon]??=[]).push(p));
+  Object.values(G).forEach(g=>{const p=g[0], mw=g.reduce((s,x)=>s+size(x),0), sub=g.every(x=>x.at=='substation');
+    L.circleMarker([p.lat,p.lon],{radius:4+Math.sqrt(mw)/4,color:sub?'#000':'#fff',weight:sub?2:1,dashArray:sub?'3 3':null,fillColor:COL[p.src],fillOpacity:.85})
+    .bindPopup(g.map(popup).join('<hr>'),{maxHeight:300}).addTo(layer)});
+}
+const sum=(a,f)=>Math.round(a.reduce((s,x)=>s+f(x),0)).toLocaleString();
 function draw(){
   layer.clearLayers();
-  const on=new Set([...legend.querySelectorAll(':checked')].map(x=>x.value)), q=box.value.toLowerCase(), w=period.value;
-  const S=P.filter(p=>on.has(p.src)&&(!cert_.value||p.cert==cert_.value)&&(w=='all'||(w=='recent'&&p.recent)||(w=='online'&&p.stage=='Online'&&p.online>=2022)||(w=='tpd'&&p.tpd.length))&&(p.name+p.county+p.poi).toLowerCase().includes(q));
-  const G={};
-  S.sort((a,b)=>b.mw-a.mw).forEach(p=>(G[p.lat+','+p.lon]??=[]).push(p));
-  Object.values(G).forEach(g=>{const p=g[0], mw=g.reduce((s,x)=>s+x.mw,0), sub=g.every(x=>x.at=='substation');
-    L.circleMarker([p.lat,p.lon],{radius:4+Math.sqrt(mw)/4,color:sub?'#000':'#fff',weight:sub?2:1,dashArray:sub?'3 3':null,fillColor:COL[p.src],fillOpacity:.85})
-    .bindPopup(g.map(p=>`<b>${esc(p.name)}</b><br>Queue ${esc(p.q)} - ${p.src} - ${p.mw} MW<br>Queue report lists: ${p.status}<br><b>${p.cert}</b><br>${esc(p.poi)}<br>${esc(p.county)}, ${p.state}<br>Applied ${p.applied??'?'}; online ${p.online??'?'}${p.tpd.length?'<br>Won capacity: '+p.tpd.join(', '):''}<br><i style="width:auto;height:auto">Pin: ${p.at=='plant'?'EIA plant location, '+esc(p.match):'connection substation (OpenStreetMap), not the project site'}</i>`).join('<hr>'),{maxHeight:300}).addTo(layer)});
-  count.textContent=`${S.length} projects mapped, ${Math.round(S.reduce((s,p)=>s+p.mw,0)).toLocaleString()} MW`;
+  const on=new Set([...legend.querySelectorAll(':checked')].map(x=>x.value)), q=box.value.toLowerCase(), w=period.value, ra=view.value=='nqc';
+  nqcbox.hidden=!ra; qbox.hidden=ra;
+  if(ra){
+    const S=N.filter(p=>on.has(p.src)&&(!yr.value||p.years.includes(+yr.value))&&(p.name+p.county+p.match).toLowerCase().includes(q));
+    pins(S,p=>p.sep,p=>`<b>${esc(p.name)}</b><br>${esc(p.id)} - ${p.src}<br>September value: ${p.sep} MW<br>Status: ${({FC:'Full',PD:'Partial',ID:'Interim'})[p.status]||p.status} deliverability<br>On RA list: ${p.years.join(', ')}<br>${esc(p.county)}, ${p.state}<br>${p.loose?'Approximate name match to':'Matched by name to'}: ${esc(p.match)}`);
+    count.textContent=`Showing ${new Set(S.map(p=>p.match)).size} plants (${S.length} units), ${sum(S,p=>p.sep)} MW September value`;
+  } else {
+    const S=P.filter(p=>on.has(p.src)&&(!st.value||p.status==st.value)&&(!cert_.value||p.cert==cert_.value)&&(w=='all'||(w=='recent'&&p.recent)||(w=='online'&&p.stage=='Online'&&p.online>=2022)||(w=='tpd'&&p.tpd.length))&&(p.name+p.county+p.poi).toLowerCase().includes(q));
+    S.sort((a,b)=>b.mw-a.mw);
+    pins(S,p=>p.mw,p=>`<b>${esc(p.name)}</b><br>Queue ${esc(p.q)} - ${p.src} - ${p.mw} MW<br>Queue report lists: ${p.status}<br><b>${p.cert}</b><br>${esc(p.poi)}<br>${esc(p.county)}, ${p.state}<br>Applied ${p.applied??'?'}; online ${p.online??'?'}${p.tpd.length?'<br>Won capacity: '+p.tpd.join(', '):''}<br><i style="width:auto;height:auto">Pin: ${p.at=='plant'?'EIA plant location, '+esc(p.match):'connection substation (OpenStreetMap), not the project site'}</i>`);
+    count.textContent=`Showing ${S.length} projects, ${sum(S,p=>p.mw)} MW`;
+  }
+  const n=s=>P.filter(p=>p.recent&&p.status==s).length;
+  totals.innerHTML=`<b>RA qualified 2022-2026:</b> ${NT} units (${N.length} on map)<br><b>Deliverability, recent:</b> ${n('Full Capacity')} Full, ${n('Partial Capacity')} Partial (on map)`;
 }
 panel.addEventListener('input',draw); draw();
-</script>""".replace("__DATA__", json.dumps(out).replace("</", "<\\/")))
+</script>""".replace("__TOTAL__", str(len(Q))).replace("__NQC__", json.dumps(NQ).replace("</", "<\\/")).replace("__DATA__", json.dumps(out).replace("</", "<\\/")))
 from collections import Counter
 print(len(out), "mapped", Counter(p["at"] for p in out), "| recent mapped", sum(p["recent"] for p in out), "| unmapped", len(unplaced), Counter(u[-1] for u in unplaced), "| recent unmapped", sum(u[5] for u in unplaced))
