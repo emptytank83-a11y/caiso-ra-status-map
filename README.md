@@ -1,6 +1,8 @@
-# CAISO deliverability status map (unofficial)
+# CAISO RA status map (unofficial)
 
 Interactive map of projects that CAISO's public queue report lists with Full or Partial Capacity Deliverability Status. Open `index.html`.
+
+**Live map:** https://emptytank83-a11y.github.io/caiso-ra-status-map/
 
 ## Read before using
 - **Listed status is not the same as earning RA today.** Only operating projects can. Projects still in the queue depend on construction and any required grid upgrades. A few have no recorded allocation and are labelled "Unconfirmed".
