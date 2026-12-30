@@ -1,0 +1,120 @@
+name,queue,mw,county,poi,last_5_years,why_not_mapped
+FRESNO COGENERATION EXPANSION PROJECT,61,73.27,Fresno,Helm-Kerman 70 kV Line,False,"connects to a line, not a substation"
+BLUEWATER RENEWABLE ENERGY STORAGE,72,500.0,Riverside,Proposed Lee Lake Substation 500 kV,False,substation not found in OpenStreetMap
+CPC WEST,96,600.0,Kern,Tehachapi Conceptual Substation #1,False,substation not found in OpenStreetMap
+ALTA VISTA SUNTOWER GENERATING STATION,297,66.0,Los Angeles,Neenach-Bailey 66kV line,True,"connects to a line, not a substation"
+CUYAMA SOLAR,356,40.0,San Luis Obispo,Taft-Cuyama #1 70kV line,False,"connects to a line, not a substation"
+EXCELSIOR SOLAR (FKA: BURFORD FIVE POINTS),678,60.0,Fresno,Panoche-Schindler #1 and #2 115 kV Line,False,"connects to a line, not a substation"
+REDWOOD SOLAR FARM,744,90.0,Kern,Lamont 115 KV,False,substation not found in OpenStreetMap
+RIO BRAVO SOLAR 2,972,20.0,Kern,Midway-Temblor 115kV line,False,"connects to a line, not a substation"
+SUNSHINE VALLEY SOLAR 1,993,50.0,Nye,Valley Substation 138 kV,False,substation not found in OpenStreetMap
+LITTLE BEAR SOLAR 2,1029,20.0,Fresno,Mendota Substation 115 kV,True,substation not found in OpenStreetMap
+CORBY,1270,300.0,Solano,Vaca-Dixon 230 kV,False,"connects to a line, not a substation"
+TAHOE,1339,300.0,Clark,SCE owned Eldorado Bus 230kV,False,substation not found in OpenStreetMap
+HEARTLAND 2,1380,150.0,Fresno,Tranquility 230 kV,False,substation not found in OpenStreetMap
+SONRISA,1391,200.0,Fresno,Tranquility 230 kV,False,substation not found in OpenStreetMap
+ATLAS COMPLEX,1402,3200.0,La Paz,Delaney-Colorado River 500 kV Line,True,"connects to a line, not a substation"
+BALDY MESA,1413,100.0,San Bernardino,Roadway Substation 115kV bus,False,substation not found in OpenStreetMap
+STARLIGHT SOLAR,1432,20.0,San Diego,Boulevard East Substation 69 kV,False,substation not found in OpenStreetMap
+RECLAIMED WIND,1461,90.7,Alameda,Kelso-Tesla Tap 230 kV,True,"connects to a line, not a substation"
+BALDY MESA 2,1519,100.0,San Bernardino,Roadway Substation 115kV,False,substation not found in OpenStreetMap
+KETTLE SOLAR ONE,1532,90.0,San Diego,Carrizo Gorge Switchyard 138 kV,False,substation not found in OpenStreetMap
+KINGSROAD HYBRID SOLAR,1587,100.0,Kern,Arco 230 kV,False,substation not found in OpenStreetMap
+PELICANS JAW HYBRID SOLAR,1593,500.0,Kings,Gates-Midway 230 kV Line,False,"connects to a line, not a substation"
+ROUGH HAT CLARK 1,1650,200.0,Nye,Trout Canyon Substation 230 kV,False,substation not found in OpenStreetMap
+YELLOW PINE 3,1654,250.0,Clark,Trout Canyon Substation 230 kV,False,substation not found in OpenStreetMap
+BONANZA PEAK SOLAR FARM,1655,400.0,Clark/Nye,Trout Canyon Substation 230 kV,False,substation not found in OpenStreetMap
+ROSEMARY,1709,35.0,Fresno,Crescent 70 kV,False,substation not found in OpenStreetMap
+HAWKINS SOLAR HYBRID,1736,250.0,Kern,Arco 230 kV,False,substation not found in OpenStreetMap
+CALVADA SPRINGS SOLAR,1798,250.0,Inyo,Trout Canyon Substation 230 kV,False,substation not found in OpenStreetMap
+ROUGH HAT CLARK 2,1799,200.0,Clark,Trout Canyon Substation 230 kV,False,substation not found in OpenStreetMap
+WATER ROCK SOLAR 1,1801,200.0,Nye,Gamebird Substation 230 kV,False,substation not found in OpenStreetMap
+ARGES BESS,1856,100.0,Solano,Vaca-Dixon 115 kV,True,"connects to a line, not a substation"
+MAYACAMAS GEOTHERMAL,1859,53.0,Sonoma,Geysers #3-Cloverdale 115 kV Line,True,"connects to a line, not a substation"
+DELILAH ENERGY STORAGE,1875,500.0,Contra Costa,Pittsburg-Tesla #1 230 kV Line,True,"connects to a line, not a substation"
+DOUBLE SPRINGS ENERGY STORAGE,1876,100.0,Calaveras,Valley Springs 60 kV,True,substation not found in OpenStreetMap
+SPECTRUM ENERGY STORAGE,1881,500.0,Alameda,Tesla-Newark #1 230 kV Line,True,"connects to a line, not a substation"
+PRESIDIO,1887,350.0,San Joaquin,Rancho Seco-Bellota #1 230 kV Line,True,"connects to a line, not a substation"
+HARMONY STORAGE 2,1892,300.0,Contra Costa,Contra Costa PP 230 kV,True,several substations share this name
+PATHFINDER STORAGE,1896,260.0,San Joaquin,Weber 60 kV,True,substation not found in OpenStreetMap
+GOLDEN FLATS,1903,300.0,Stanislaus,Westly-Quinto 230 kV,True,"connects to a line, not a substation"
+SHERMAN ENERGY STORAGE,1915,250.0,Contra Costa,Contra Costa PP 230 kV,True,several substations share this name
+ALLIUM HYBRID,1921,110.0,San Benito,Crazy Horse Canyon-Hollister 115 kV Line,True,"connects to a line, not a substation"
+DARDEN,1949,1150.0,Fresno,Manning-Midway 500kV Line,True,"connects to a line, not a substation"
+CIERVO MOUNTAIN HYBRID,1955,125.0,Fresno,Excelsior 115 kV,True,substation not found in OpenStreetMap
+CLARKSON,1956,200.0,Fresno,Tranquility 230 kV,True,substation not found in OpenStreetMap
+CORNUCOPIA HYBRID,1959,300.0,Fresno,Gates-Templeton 230 kV Line,True,"connects to a line, not a substation"
+ORLEANS,1966,25.0,Fresno,Giffen 70 kV,True,substation not found in OpenStreetMap
+PEACEFUL HOLLOW BESS,1973,75.0,Fresno,Tranquility 230kV,True,substation not found in OpenStreetMap
+TARRAGON HYBRID,1975,35.0,Fresno,Crescent 70 kV,True,substation not found in OpenStreetMap
+ARTEMIS,1980,400.0,Kern,Arco 230 kV,True,substation not found in OpenStreetMap
+SERENA STORAGE,2001,110.0,Kern,Kern PP 230 kV,True,substation not found in OpenStreetMap
+TROLLEY,2032,400.0,San Bernardino,Etiwanda Substation 230 kV,True,substation not found in OpenStreetMap
+ELION ENERGY STORAGE,2064,300.0,Los Angeles,Antelope ValleySubstation 230 kV,True,substation not found in OpenStreetMap
+SIENNA SOLAR 2,2097,55.0,San Bernardino,Calcite Substation 230 kV,True,substation not found in OpenStreetMap
+FLEETWOOD,2111,400.0,Los Angeles,Litehipe Substation 230 kV,True,substation not found in OpenStreetMap
+DIRAC,2114,400.0,San Bernardino,Chino Substation 230 kV,True,substation not found in OpenStreetMap
+CORAL REEF,2117,400.0,Los Angeles,El Nido Substation 230 kV,True,substation not found in OpenStreetMap
+KAWICH,2147,350.0,Clark,Innovation-Desert View 230 kV Line,True,"connects to a line, not a substation"
+MOSEY,2148,500.0,Clark,Trout Canyon Substation 230 kV,True,substation not found in OpenStreetMap
+UMBRIEL,2166,1150.0,Imperial,North Gila - Imperial Valley 500 kV Line,True,"connects to a line, not a substation"
+DESERT JEWEL STORAGE,2173,200.0,San Diego,Boulevard East Substation 138 kV,True,substation not found in OpenStreetMap
+DIABLO CANYON P.P. UNIT 1,98,37.0,San Luis Obispo,Diablo Canyon Substation Cirvuit Breakers 532 and 632,False,substation not found in OpenStreetMap
+DESERT STATELINE PROJECT,163,300.0,San Bernardino,Mountain Pass Substation 115kV,False,substation not found in OpenStreetMap
+CARLSBAD 2,189,105.8,San Diego,Encina Substation 138 kV,False,substation not found in OpenStreetMap
+DESERT TOPAZ PV 2,242,150.0,San Luis Obispo,Morro Bay-Midway 230kV line,False,"connects to a line, not a substation"
+ALPAUGH PV SOLAR GENERATION FACILITY,304,50.0,Tulare,Smyrna-Alpaugh 115kV line,False,"connects to a line, not a substation"
+MARSH LANDING GENERATION STATION - SIMPLE CYCLE UNITS,320,100.0,Contra Costa,Contra Costa Substation 230kV switchyard,False,several substations share this name
+SILVER STATE SOUTH SOLAR PROJECT,467,230.0,Clark,Eldorado-Ivanpah 230kV line,False,"connects to a line, not a substation"
+BLUE LAKE POWER,472,0.0,,Blue Lake Power Substation,False,substation not found in OpenStreetMap
+CORCORAN PV GENERATION FACILITY,478,20.0,Kings,Corcoran-Kingsburg 115kV #2 line,False,"connects to a line, not a substation"
+WHITE RIVER PV 20MVA SOLAR GENERATION FACILITY,479,20.0,Tulare,Smyrna-Alpaugh 115kV line,False,"connects to a line, not a substation"
+ATWELL WEST PV SOLAR GENERATING FACILITY,482,20.0,Tulare,Smyrna-Alpaugh 115kV line,False,"connects to a line, not a substation"
+LOST HILLS SOLAR,484,20.0,San Francisco,Arco-Carneras 70 kV Line,False,"connects to a line, not a substation"
+TULLOCH POWERHOUSE,495,7.2,Tuolumne,Tulloch 115kV tap,False,"connects to a line, not a substation"
+OLD RIVER 1,517,20.0,Kern,Kern-Old River #1 70kV line,False,"connects to a line, not a substation"
+SOLAR STAR CALIFORNIA XIII (QUINTO),577,110.0,Merced,Los Banos-Westley 230kV,False,"connects to a line, not a substation"
+NORTH STAR SOLAR 1,607,60.0,Fresno,Mendota Substation 115 kV bus,False,substation not found in OpenStreetMap
+ADAMS EAST,632,19.0,Fresno,Wesix 70kV Tap,False,"connects to a line, not a substation"
+SUMMER WHEAT SOLAR FARM,632B,18.5,Fresno,Stroud switching station 70kV,False,substation not found in OpenStreetMap
+WESTLANDS SOLAR FARM PV1,633,18.0,Fresno,Gates-Coalinga 70 kV Line #1,False,"connects to a line, not a substation"
+KANSAS,636,20.0,Kings,Leprino Food (Lemoore) 115 kV Tap Line,False,"connects to a line, not a substation"
+KANSAS SOUTH,637,20.0,Kings,Henrietta-Jacobs Corner 70kV,False,"connects to a line, not a substation"
+SPI ANDERSON 2,643G,27.15,,Cascade-Cottonwood 115 kV,False,"connects to a line, not a substation"
+KENT SOUTH,650AB,20.0,Kings,Henrietta-Tulare Lake 70kV,False,"connects to a line, not a substation"
+WEST ANTELOPE SOLAR (FKA: TA - ACACIA),651A,20.0,Los Angeles,Antlelope Sub 66 kV Bus,False,substation not found in OpenStreetMap
+SOUTH KERN SOLAR PV PLANT,653EA,20.0,Kern,Copus-Old River 70 kV,False,"connects to a line, not a substation"
+BURFORD GIFFEN,679,20.0,Fresno,Giffen substation 70 KV,False,substation not found in OpenStreetMap
+COLUMBIA SOLAR ENERGY 2 FKA COLUMBIA SOLAR ENERGY II,687,20.0,Contra Costa,Pittsburg-Kirker-Columbia Steel 115 kV Line,False,"connects to a line, not a substation"
+FRONTIER SOLAR,705,20.0,Kern,Arco-Carneras 70 kV line,False,"connects to a line, not a substation"
+LOTUS SOLAR FARM,723,50.0,Madera,Borden 70kV,False,substation not found in OpenStreetMap
+PV2 PANOCHE VALLEY SOLAR (AKA SGE PANOCHE VALLEY SOLAR),829,140.0,San Benito,Moss-Panoche and Coburn-Panoche 230 KV,False,"connects to a line, not a substation"
+VASCO WIND PROJECT,860,3.1,Contra Costa,Lone Tree-Cayetano at the Jackson Substation,False,"connects to a line, not a substation"
+CALIFORNIA FLATS SOLAR,877,280.0,Monterey,Morro-Gates 230kV line,False,"connects to a line, not a substation"
+SKIC SOLAR,885,10.0,Kern,Copus-Old River 70 kV line,False,"connects to a line, not a substation"
+WILDWOOD SOLAR 2,901,15.0,Kern,Semitropic-Midway 115 kV line,False,"connects to a line, not a substation"
+LECU,945,24.0,San Joaquin,Lodi STIG 230 kV Substation,False,substation not found in OpenStreetMap
+PALOMAR ENERGY CENTER 2,968,35.0,San Diego,Palomar Energy Switchyard 230 kV,False,substation not found in OpenStreetMap
+SUNSHINE VALLEY SOLAR 2,994,50.0,Nye,Valley Substation 138kV,False,substation not found in OpenStreetMap
+DYER SUMMIT WIND REPOWER,1010,44.8,San Joaquin,Vasco-Herdlyn 60kV line,True,"connects to a line, not a substation"
+TRANQUILLITY 8,1032,200.0,Fresno,Tranquillity Switchyard 230kV,False,substation not found in OpenStreetMap
+ARLINGTON VALLEY SOLAR ENERGY 2,1040,127.0,Maricopa,Hassayampa Common Bus 500 kV,False,substation not found in OpenStreetMap
+PIO PICO CAPACITY INCREASE (FKA PIO PICO ENERGY CENTER 2),1058,10.0,San Diego,Otay Mesa Switchyard 230 kV,False,substation not found in OpenStreetMap
+VISTA ENERGY STORAGE,1061,20.0,San Diego,Melrose Substation 69 kV,False,substation not found in OpenStreetMap
+BLACK DIAMOND ENERGY STORAGE,1111,200.0,Contra Costa,Pittsburgh Substation 230kV,True,substation not found in OpenStreetMap
+ULTRAPOWER CHINESE STATION BESS,1116,10.0,Tuolumne,Melones-Curtis 115 kV Line,False,"connects to a line, not a substation"
+WESTLANDS ALMOND,1136,19.88,Kings,Kent 70 kV,True,substation not found in OpenStreetMap
+LAKE ALPAUGH BATTERY STORAGE,1143,10.0,Tulare,Corcoran-Olive 115 kV Line,False,"connects to a line, not a substation"
+GATEWAY ENERGY STORAGE,1170,250.0,San Diego,Otay Mesa Switchyard 230 kV,True,substation not found in OpenStreetMap
+VALLEY CENTER ENERGY STORAGE,1191,119.0,San Diego,Valley Center Substation 69 kV,False,substation not found in OpenStreetMap
+SPI SONORA,1283,7.5,Tuolumne,Donnels-Curtis at PG&E switch 183 115vK,False,"connects to a line, not a substation"
+VISTA ENERGY STORAGE 2,1294,20.0,San Diego,Melrose Substation 69 kV,False,substation not found in OpenStreetMap
+YELLOW PINE 2,1341,250.0,Clark,Crazy Eyes Substation 230 kV,False,substation not found in OpenStreetMap
+PIO PICO PLUS,1348,18.0,Usa,Otay Mesa Switchyard 230 kV,False,substation not found in OpenStreetMap
+HIGH 5 SOLAR,1414,100.0,San Bernardino,Victor Substation 230kV,False,substation not found in OpenStreetMap
+WIND WALL MONOLITH 1,1439,4.96,,Vincent Substation 220kV,False,substation not found in OpenStreetMap
+AZALEA,1493,60.0,Kern,Arco 70 kV,False,substation not found in OpenStreetMap
+RAMPA,1641,100.0,San Bernardino,Etiwanda Substation 230kV,True,substation not found in OpenStreetMap
+LEAD,1713,32.0,Kings,GWF Hanford 115 kV,False,substation not found in OpenStreetMap
+HIGH DESERT POWER PLANT UPDATE,1829,100.0,San Bernardino,Victor Substation,False,substation not found in OpenStreetMap
+CASCADE ENERGY STORAGE EXPANSION,1835,20.0,San Joaquin,Weber 60 kV,False,substation not found in OpenStreetMap
